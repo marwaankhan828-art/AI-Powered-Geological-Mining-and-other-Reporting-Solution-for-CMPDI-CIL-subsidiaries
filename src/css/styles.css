@@ -1,0 +1,110 @@
+/* MINEINTEL — supporting styles for utility classes referenced in index.html
+   that are not part of Tailwind's default class set. Tailwind itself is
+   loaded via the CDN script in index.html. */
+
+html {
+  background: #07090e;
+}
+
+body {
+  background: #07090e;
+}
+
+::selection {
+  background: rgba(0, 240, 255, 0.3);
+  color: #fff;
+}
+
+/* Custom scrollbar to match the dark HUD aesthetic */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #07090e;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 240, 255, 0.25);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.45);
+}
+
+/* Frosted glass panels used throughout cards, nav dropdown and HUD chips */
+.glass-panel {
+  background: rgba(12, 16, 23, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.glass-panel-glow {
+  background: rgba(12, 16, 23, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 0 60px rgba(0, 240, 255, 0.08), inset 0 0 0 1px rgba(0, 240, 255, 0.06);
+}
+
+/* Ambient background layers behind the scroll canvas */
+.bg-radial-vignette {
+  background: radial-gradient(circle at 50% 30%, rgba(0, 240, 255, 0.08), transparent 60%),
+    radial-gradient(circle at 100% 100%, rgba(0, 0, 0, 0.9), transparent 55%);
+}
+
+.bg-grid-pattern {
+  background-image: linear-gradient(rgba(0, 240, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Glowing gradient text accents */
+.text-cyan-glow {
+  color: #00f0ff;
+  text-shadow: 0 0 25px rgba(0, 240, 255, 0.45);
+}
+
+.text-teal-glow {
+  color: #0dd3ba;
+  text-shadow: 0 0 25px rgba(13, 211, 186, 0.45);
+}
+
+.text-amber-glow {
+  color: #f59e0b;
+  text-shadow: 0 0 25px rgba(245, 158, 11, 0.4);
+}
+
+/* Reveal-on-scroll utility toggled by app.js via IntersectionObserver/GSAP */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+/* Command Center tab affordances, driven by app.js */
+.cc-tab {
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #94a3b8;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  background: transparent;
+}
+
+.cc-tab:hover {
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.cc-tab.is-active {
+  color: #00f0ff;
+  background: rgba(0, 240, 255, 0.1);
+  border-color: rgba(0, 240, 255, 0.3);
+}
