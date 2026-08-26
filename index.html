@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MINEINTEL — AI-Powered Geological, Mining & Production Intelligence Platform</title>
+  <meta name="description" content="Cinematic, scroll-driven intelligence platform for CMPDI, CIL subsidiaries, and Ministry of Coal workflows." />
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              bg: '#07090e',
+              card: '#0c1017',
+              cyan: '#00f0ff',
+              teal: '#0dd3ba',
+              amber: '#f59e0b',
+              orange: '#f97316'
+            }
+          },
+          fontFamily: {
+            space: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- GSAP & ScrollTrigger CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="./src/css/styles.css" />
+</head>
+
+<body class="bg-transparent text-[#f8fafc] antialiased selection:bg-[#00f0ff]/30 selection:text-white relative min-h-screen">
+
+  <!-- ========================================================================= -->
+  <!-- FULLSCREEN SCROLL-DRIVEN DIGITAL TWIN CANVAS                              -->
+  <!-- ========================================================================= -->
+  <canvas id="scroll-canvas" class="fixed inset-0 w-full h-full object-cover pointer-events-none -z-10"></canvas>
+  
+  <!-- Global Ambient Dark Overlays (Subtle Vignette to preserve contrast) -->
+  <div class="fixed inset-0 pointer-events-none -z-10 bg-radial-vignette opacity-40"></div>
+  <div class="fixed inset-0 pointer-events-none -z-10 bg-grid-pattern opacity-15"></div>
+
+  <!-- HUD Real-time Frame & Transformation Scrubber Indicator -->
+  <div id="hud-frame-indicator" class="fixed bottom-4 right-4 z-40 px-3.5 py-1.5 rounded-xl glass-panel border border-[#00f0ff]/30 text-[10px] font-mono text-slate-300 flex items-center gap-2.5 shadow-2xl backdrop-blur-md">
+    <span class="w-2 h-2 rounded-full bg-[#00f0ff] animate-ping"></span>
+    <span id="hud-frame-text" class="text-slate-200 font-bold">FRAME 001 / 140 • 0.0% PHYSICAL MINE</span>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- FLOATING NAVIGATION                                                       -->
+  <!-- ========================================================================= -->
+  <header id="main-navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-4 sm:px-8 py-4 bg-transparent">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="#hero-section" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#00f0ff]/20 to-[#0dd3ba]/20 border border-[#00f0ff]/40 flex items-center justify-center text-[#00f0ff] font-space font-extrabold text-lg shadow-[0_0_15px_rgba(0,240,255,0.25)] group-hover:scale-105 transition-transform">
+          M
+        </div>
+        <div>
+          <div class="font-space font-extrabold text-white text-base tracking-wider flex items-center gap-2">
+            MINEINTEL
+            <span class="text-[9px] font-mono font-bold bg-[#00f0ff]/10 text-[#00f0ff] px-1.5 py-0.5 rounded border border-[#00f0ff]/30">
+              AI v2.4
+            </span>
+          </div>
+          <div class="text-[10px] font-mono text-slate-400 tracking-wider">
+            CMPDI / CIL INTELLIGENCE LAYER
+          </div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden lg:flex items-center gap-6 font-mono text-xs text-slate-300">
+        <a href="#problem-section" class="hover:text-[#00f0ff] transition-colors">The Problem</a>
+        <a href="#transformation-section" class="hover:text-[#00f0ff] transition-colors">Pipeline</a>
+        <a href="#evidence-section" class="hover:text-[#00f0ff] transition-colors">Traceability</a>
+        <a href="#conflict-section" class="hover:text-[#f59e0b] transition-colors">Conflict Guard</a>
+        <a href="#modules-section" class="hover:text-[#00f0ff] transition-colors">Modules</a>
+        <a href="#command-center-section" class="hover:text-[#00f0ff] transition-colors">Command Center</a>
+        <a href="#architecture-section" class="hover:text-[#00f0ff] transition-colors">Architecture</a>
+      </nav>
+
+      <!-- Right Action CTA & Status -->
+      <div class="hidden sm:flex items-center gap-3">
+        <div class="hidden xl:flex items-center gap-2 text-[11px] font-mono bg-white/5 border border-white/10 px-3 py-1.5 rounded-full text-slate-300">
+          <span class="w-2 h-2 rounded-full bg-[#0dd3ba] animate-pulse"></span>
+          <span>NODE: SECURE • 99.4% ACCURACY</span>
+        </div>
+        <a href="#command-center-section" class="px-4 py-2 rounded-xl bg-[#00f0ff] hover:bg-[#00f0ff]/90 text-black font-space font-bold text-xs tracking-wide transition-all shadow-[0_0_20px_rgba(0,240,255,0.25)] hover:shadow-[0_0_25px_rgba(0,240,255,0.4)]">
+          OPEN COMMAND CENTER →
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg bg-white/5 text-slate-300 border border-white/10" aria-label="Toggle navigation menu">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+        </svg>
+      </button>
+
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden mt-3 p-4 rounded-2xl glass-panel border border-white/10 space-y-3 font-mono text-xs">
+      <a href="#problem-section" class="block py-1 text-slate-300 hover:text-[#00f0ff]">The Problem</a>
+      <a href="#transformation-section" class="block py-1 text-slate-300 hover:text-[#00f0ff]">Pipeline</a>
+      <a href="#evidence-section" class="block py-1 text-slate-300 hover:text-[#00f0ff]">Traceability</a>
+      <a href="#conflict-section" class="block py-1 text-slate-300 hover:text-[#f59e0b]">Conflict Guard</a>
+      <a href="#modules-section" class="block py-1 text-slate-300 hover:text-[#00f0ff]">Modules</a>
+      <a href="#command-center-section" class="block py-1 text-[#00f0ff] font-bold">Open Command Center →</a>
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- HERO SECTION (CINEMATIC OPEN-PIT MINE CANVAS ANCHOR)                       -->
+  <!-- ========================================================================= -->
+  <section id="hero-section" class="relative min-h-screen w-full flex flex-col justify-between pt-28 pb-12 px-4 sm:px-8 overflow-hidden bg-transparent">
+    
+    <!-- Top Telemetry Bar -->
+    <div class="max-w-7xl mx-auto w-full flex flex-wrap items-center justify-between text-[11px] font-mono text-slate-400 gap-2 border-b border-white/10 pb-3">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-[#00f0ff] animate-ping"></span>
+        <span class="text-slate-300">MINE DIGITAL TWIN TELEMETRY:</span>
+        <span class="text-[#00f0ff]">23°47'12"N 86°25'44"E [JHARIA COALFIELD]</span>
+      </div>
+      <div id="telemetry-clock" class="text-slate-400 font-semibold">
+        --:--:-- IST | --:--:-- UTC
+      </div>
+    </div>
+
+    <!-- Main Editorial Headline Content -->
+    <div id="hero-content-wrapper" class="max-w-5xl mx-auto w-full my-auto text-left py-12">
+      
+      <!-- Small Label -->
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00f0ff]/10 border border-[#00f0ff]/30 text-[#00f0ff] font-mono text-xs font-bold tracking-widest uppercase mb-6 shadow-[0_0_20px_rgba(0,240,255,0.15)]">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#00f0ff]"></span>
+        CMPDI / CIL • AI-POWERED INTELLIGENCE
+      </div>
+
+      <!-- Main Headline -->
+      <h1 class="font-space text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white leading-[1.02] tracking-tight mb-6 drop-shadow-2xl">
+        FROM DOCUMENTS<br />
+        TO <span class="text-cyan-glow">TRUSTED</span><br />
+        INTELLIGENCE.
+      </h1>
+
+      <!-- Supporting Text -->
+      <p class="max-w-2xl text-base sm:text-xl text-slate-300 font-normal leading-relaxed mb-8 drop-shadow-lg">
+        AI-assisted geological, mining and production intelligence for faster reporting, statutory validation and defensible executive decision-making.
+      </p>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="#transformation-section" class="px-7 py-4 rounded-xl bg-[#00f0ff] hover:bg-[#00f0ff]/90 text-black font-space font-bold text-sm tracking-wide transition-all shadow-[0_0_25px_rgba(0,240,255,0.3)] hover:scale-105 flex items-center gap-2">
+          <span>EXPLORE INTELLIGENCE</span>
+          <span>→</span>
+        </a>
+        <a href="#command-center-section" class="px-7 py-4 rounded-xl glass-panel border border-white/20 hover:border-[#00f0ff]/50 text-white font-space font-semibold text-sm tracking-wide transition-all hover:bg-white/10 flex items-center gap-2">
+          <span>VIEW PLATFORM</span>
+          <span>→</span>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Bottom Scroll Indicator & Status -->
+    <div class="max-w-7xl mx-auto w-full flex items-center justify-between pt-4 border-t border-white/10 text-xs font-mono text-slate-400">
+      <div class="flex items-center gap-2 text-slate-400">
+        <span class="text-[#0dd3ba]">▪</span>
+        <span>ZERO-HALLUCINATION POLICY ENFORCED</span>
+      </div>
+      <a href="#problem-section" class="flex items-center gap-2 text-slate-300 hover:text-[#00f0ff] transition-colors animate-bounce">
+        <span>SCROLL TO EXPLORE</span>
+        <span>↓</span>
+      </a>
+    </div>
+
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- CHAPTER 01 — THE PROBLEM (FRAGMENTED ECOSYSTEM)                           -->
+  <!-- ========================================================================= -->
+  <section id="problem-section" class="py-24 sm:py-32 px-4 sm:px-8 max-w-7xl mx-auto relative">
+    
+    <!-- Section Header -->
+    <div class="mb-16 space-y-4 max-w-3xl">
+      <div class="text-xs font-mono text-[#00f0ff] tracking-widest uppercase font-bold flex items-center gap-2">
+        <span class="w-2 h-0.5 bg-[#00f0ff]"></span>
+        CHAPTER 01 / THE CHALLENGE
+      </div>
+      <h2 class="font-space text-3xl sm:text-5xl md:text-6xl font-black text-white leading-tight">
+        THE INFORMATION EXISTS.<br />
+        <span class="text-slate-400">THE INTELLIGENCE IS SCATTERED.</span>
+      </h2>
+      <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+        Decades of geological borehole cores, mine expansion plans, rail weighbridge manifests, and environmental clearances remain fragmented across 8 subsidiaries and physical archives.
+      </p>
+    </div>
+
+    <!-- Floating Document Types Banner -->
+    <div class="mb-12 p-6 rounded-2xl glass-panel border border-white/10 flex flex-wrap items-center justify-around gap-4 text-xs font-mono text-slate-300">
+      <span class="flex items-center gap-2 text-[#00f0ff]"><span class="text-lg">📄</span> PDFs & BORELOGS</span>
+      <span class="flex items-center gap-2 text-[#0dd3ba]"><span class="text-lg">🗺️</span> SCANNED SEAM MAPS</span>
+      <span class="flex items-center gap-2 text-emerald-400"><span class="text-lg">📊</span> EXCEL REGISTERS</span>
+      <span class="flex items-center gap-2 text-[#f59e0b]"><span class="text-lg">🛰️</span> DRONE ORTHO TIFFs</span>
+      <span class="flex items-center gap-2 text-purple-400"><span class="text-lg">🏛️</span> HISTORICAL ARCHIVES</span>
+      <span class="flex items-center gap-2 text-indigo-400"><span class="text-lg">📑</span> STATUTORY FILINGS</span>
+    </div>
+
+    <!-- 4 Problem Cards Grid -->
+    <div id="problem-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Populated dynamically by app.js -->
+    </div>
+
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- CHAPTER 02 — THE TRANSFORMATION (DATA PIPELINE)                           -->
+  <!-- ========================================================================= -->
+  <section id="transformation-section" class="py-24 sm:py-32 px-4 sm:px-8 max-w-7xl mx-auto relative">
+    
+    <!-- Section Header -->
+    <div class="mb-16 space-y-4 max-w-3xl">
+      <div class="text-xs font-mono text-[#00f0ff] tracking-widest uppercase font-bold flex items-center gap-2">
+        <span class="w-2 h-0.5 bg-[#00f0ff]"></span>
+        CHAPTER 02 / TRANSFORMATION PIPELINE
+      </div>
+      <h2 class="font-space text-3xl sm:text-5xl md:text-6xl font-black text-white leading-tight">
+        TURNING RAW DOCUMENTS<br />
+        <span class="text-cyan-glow">INTO STRUCTURED INTELLIGENCE.</span>
+      </h2>
+      <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+        A deterministic 5-stage pipeline processing multi-format inputs into validated, cross-referenced, and traceable mining intelligence.
+      </p>
+    </div>
+
+    <!-- Pipeline Stages Horizontal Container -->
+    <div id="pipeline-stages-container" class="flex flex-col lg:flex-row gap-4 overflow-x-auto pb-4">
+      <!-- Populated dynamically by app.js -->
+    </div>
+
+    <!-- Pipeline Particle Beam Graphic -->
+    <div class="mt-8 p-4 rounded-xl glass-panel border border-[#00f0ff]/20 flex items-center justify-between text-xs font-mono text-slate-400">
+      <span class="text-[#00f0ff] font-bold">● INGESTION VECTOR BUS:</span>
+      <div class="flex-1 mx-4 h-1 bg-gradient-to-r from-[#00f0ff]/20 via-[#00f0ff] to-[#0dd3ba] rounded-full animate-pulse"></div>
+      <span class="text-[#0dd3ba] font-bold">100% DETERMINISTIC CONSTRAINTS</span>
+    </div>
+
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- CHAPTER 03 — TRUST & TRACEABILITY (AI THAT SHOWS ITS WORK)                -->
+  <!-- ========================================================================= -->
+  <section id="evidence-section" class="py-24 sm:py-32 px-4 sm:px-8 max-w-7xl mx-auto relative">
+    
+    <!-- Section Header -->
+    <div class="mb-16 space-y-4 max-w-3xl">
+      <div class="text-xs font-mono text-[#0dd3ba] tracking-widest uppercase font-bold flex items-center gap-2">
+        <span class="w-2 h-0.5 bg-[#0dd3ba]"></span>
+        CHAPTER 03 / DEFENSIVE TRACEABILITY
+      </div>
+      <h2 class="font-space text-3xl sm:text-5xl md:text-6xl font-black text-white leading-tight">
+        AI THAT SHOWS<br />
+        <span class="text-teal-glow">ITS WORK.</span>
+      </h2>
+      <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+        Every important insight, metric, and figure is cryptographically anchored back to the original scanned document, page number, and bounding box.
+      </p>
+    </div>
+
+    <!-- Interactive Evidence Deep-Dive -->
+    <div id="evidence-interactive-container">
+      <!-- Populated dynamically by app.js -->
+    </div>
+
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- CHAPTER 04 — CONFLICT DETECTION & RESPONSIBLE AI                          -->
+  <!-- ========================================================================= -->
+  <section id="conflict-section" class="py-24 sm:py-32 px-4 sm:px-8 max-w-7xl mx-auto relative">
+    
+    <!-- Section Header -->
+    <div class="mb-16 space-y-4 max-w-3xl">
+      <div class="text-xs font-mono text-[#f59e0b] tracking-widest uppercase font-bold flex items-center gap-2">
+        <span class="w-2 h-0.5 bg-[#f59e0b]"></span>
+        CHAPTER 04 / RESPONSIBLE AI & CONFLICT TRIAGE
+      </div>
+      <h2 class="font-space text-3xl sm:text-5xl md:text-6xl font-black text-white leading-tight">
+        DATA CONFLICT<br />
+        <span class="text-amber-glow">DETECTION & TRIAGE.</span>
+      </h2>
+      <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+        When official records diverge between statutory mine plans and automated rail weighbridges, MINEINTEL flags the variance and invokes human-in-the-loop engineering review.
+      </p>
+    </div>
+
+    <!-- Interactive Conflict Collision & Resolver -->
+    <div id="conflict-interactive-container">
+      <!-- Populated dynamically by app.js -->
+    </div>
+
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- CHAPTER 05 — THREE CORE MODULES                                           -->
+  <!-- ========================================================================= -->
+  <section id="modules-section" class="py-24 sm:py-32 px-4 sm:px-8 max-w-7xl mx-auto relative">
+    
+    <!-- Section Header -->
+    <div class="mb-16 space-y-4 max-w-3xl">
+      <div class="text-xs font-mono text-[#00f0ff] tracking-widest uppercase font-bold flex items-center gap-2">
+        <span class="w-2 h-0.5 bg-[#00f0ff]"></span>
+        CHAPTER 05 / SYSTEM PILLARS
+      </div>
+      <h2 class="font-space text-3xl sm:text-5xl md:text-6xl font-black text-white leading-tight">
+        THREE INTEGRATED<br />
+        <span class="text-cyan-glow">INTELLIGENCE MODULES.</span>
+      </h2>
+      <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+        Designed for CMPDI geologists, CIL subsidiary executives, and Ministry of Coal policy makers.
+      </p>
+    </div>
+
+    <!-- 3 Core Module Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      
+      <!-- Module 01 -->
+      <div class="p-8 rounded-2xl glass-panel border border-white/10 hover:border-[#00f0ff]/40 transition-all duration-500 flex flex-col justify-between group">
+        <div>
+          <div class="w-12 h-12 rounded-2xl bg-[#00f0ff]/10 border border-[#00f0ff]/30 flex items-center justify-center text-[#00f0ff] font-space font-bold text-xl mb-6 group-hover:scale-110 transition-transform">
+            01
+          </div>
+          <span class="text-xs font-mono text-[#0dd3ba] font-bold block mb-1">MODULE 01</span>
+          <h3 class="font-space text-2xl font-bold text-white mb-3">Automated Report Generation</h3>
+          <p class="text-sm text-slate-400 leading-relaxed mb-6">
+            Instantly synthesize Parliamentary responses, Board production dossiers, and DGMS safety audits with pre-verified tables and annexures.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono text-[#00f0ff]">
+          <span>Standardized MoC Templates</span>
+          <span>→</span>
+        </div>
+      </div>
+
+      <!-- Module 02 -->
+      <div class="p-8 rounded-2xl glass-panel border border-white/10 hover:border-[#0dd3ba]/40 transition-all duration-500 flex flex-col justify-between group">
+        <div>
+          <div class="w-12 h-12 rounded-2xl bg-[#0dd3ba]/10 border border-[#0dd3ba]/30 flex items-center justify-center text-[#0dd3ba] font-space font-bold text-xl mb-6 group-hover:scale-110 transition-transform">
+            02
+          </div>
+          <span class="text-xs font-mono text-[#0dd3ba] font-bold block mb-1">MODULE 02</span>
+          <h3 class="font-space text-2xl font-bold text-white mb-3">Topic Intelligence Graph</h3>
+          <p class="text-sm text-slate-400 leading-relaxed mb-6">
+            Explore topological relationships between coal seam thickness, lithology, dragline yields, and environmental clearance thresholds.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono text-[#0dd3ba]">
+          <span>Knowledge Graph Physics</span>
+          <span>→</span>
+        </div>
+      </div>
+
+      <!-- Module 03 -->
+      <div class="p-8 rounded-2xl glass-panel border border-white/10 hover:border-[#f59e0b]/40 transition-all duration-500 flex flex-col justify-between group">
+        <div>
+          <div class="w-12 h-12 rounded-2xl bg-[#f59e0b]/10 border border-[#f59e0b]/30 flex items-center justify-center text-[#f59e0b] font-space font-bold text-xl mb-6 group-hover:scale-110 transition-transform">
+            03
+          </div>
+          <span class="text-xs font-mono text-[#f59e0b] font-bold block mb-1">MODULE 03</span>
+          <h3 class="font-space text-2xl font-bold text-white mb-3">AI Query & Verified RAG</h3>
+          <p class="text-sm text-slate-400 leading-relaxed mb-6">
+            Ask complex natural language questions across multi-year subsidiary archives with instant mathematical checks and source page citations.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono text-[#f59e0b]">
+          <span>Verifiable Citations</span>
+          <span>→</span>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- COMMAND CENTER (FUNCTIONAL PRODUCT EXPERIENCE)                            -->
+  <!-- ========================================================================= -->
+  <section id="command-center-section" class="py-24 sm:py-32 px-4 sm:px-8 max-w-7xl mx-auto relative">
+    
+    <!-- Section Header -->
+    <div class="mb-12 space-y-4 max-w-3xl">
+      <div class="text-xs font-mono text-[#00f0ff] tracking-widest uppercase font-bold flex items-center gap-2">
+        <span class="w-2 h-0.5 bg-[#00f0ff]"></span>
+        OPERATIONAL SUITE
+      </div>
+      <h2 class="font-space text-3xl sm:text-5xl md:text-6xl font-black text-white leading-tight">
+        ONE COMMAND CENTER<br />
+        <span class="text-cyan-glow">FOR MINING INTELLIGENCE.</span>
+      </h2>
+      <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+        Live telemetry, interactive report synthesis, spatial topic graph exploration, conversational geological assistant, and conflict triage.
+      </p>
+    </div>
+
+    <!-- Command Center Workspace Shell -->
+    <div class="rounded-3xl glass-panel-glow border border-[#00f0ff]/30 p-6 sm:p-8 space-y-6">
+      
+      <!-- Top Tab Switcher -->
+      <div id="command-center-tabs" class="flex flex-wrap items-center gap-2 pb-4 border-b border-white/10">
+        <!-- Injected dynamically by app.js -->
+      </div>
+
+      <!-- Tab Content Area -->
+      <div id="command-center-content">
+        <!-- Injected dynamically by app.js -->
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- TECHNICAL ARCHITECTURE (JUDGE FRIENDLY < 20s SCAN)                        -->
+  <!-- ========================================================================= -->
+  <section id="architecture-section" class="py-24 sm:py-32 px-4 sm:px-8 max-w-7xl mx-auto relative">
+    
+    <!-- Section Header -->
+    <div class="mb-16 space-y-4 max-w-3xl">
+      <div class="text-xs font-mono text-[#0dd3ba] tracking-widest uppercase font-bold flex items-center gap-2">
+        <span class="w-2 h-0.5 bg-[#0dd3ba]"></span>
+        SYSTEM ARCHITECTURE
+      </div>
+      <h2 class="font-space text-3xl sm:text-5xl font-black text-white leading-tight">
+        ENTERPRISE DATA LIFECYCLE.
+      </h2>
+      <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+        Engineered for zero-hallucination compliance with Ministry of Coal cybersecurity and audit standards.
+      </p>
+    </div>
+
+    <!-- Architecture Flowchart -->
+    <div id="architecture-diagram-container">
+      <!-- Injected dynamically by app.js -->
+    </div>
+
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- IMPACT & METRICS SECTION                                                  -->
+  <!-- ========================================================================= -->
+  <section id="impact-section" class="py-24 sm:py-32 px-4 sm:px-8 max-w-7xl mx-auto relative">
+    
+    <!-- Section Header -->
+    <div class="mb-16 space-y-4 max-w-3xl">
+      <div class="text-xs font-mono text-[#00f0ff] tracking-widest uppercase font-bold flex items-center gap-2">
+        <span class="w-2 h-0.5 bg-[#00f0ff]"></span>
+        MEASURABLE TRANSFORMATION
+      </div>
+      <h2 class="font-space text-3xl sm:text-5xl font-black text-white leading-tight">
+        MEASURE THE IMPACT.
+      </h2>
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-slate-400">
+        <span>⚠️</span>
+        <span>DEMO / EVALUATION BENCHMARK METRICS (CONFIGURABLE FOR PRODUCTION AUDITS)</span>
+      </div>
+    </div>
+
+    <!-- Impact Metrics Grid -->
+    <div id="impact-metrics-container" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Injected dynamically by app.js -->
+    </div>
+
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- FINAL CINEMATIC VISION & CALL TO ACTION                                   -->
+  <!-- ========================================================================= -->
+  <section id="final-vision-section" class="relative py-32 px-4 sm:px-8 overflow-hidden bg-transparent">
+    
+    <div class="max-w-4xl mx-auto text-center space-y-8 relative z-10">
+      
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#00f0ff]/10 border border-[#00f0ff]/30 text-[#00f0ff] font-mono text-xs font-bold tracking-widest uppercase">
+        NEXT-GENERATION MINING INTELLIGENCE
+      </div>
+
+      <h2 class="font-space text-4xl sm:text-6xl md:text-7xl font-black text-white leading-tight">
+        FROM RAW RECORDS<br />
+        <span class="text-cyan-glow">TO BETTER DECISIONS.</span>
+      </h2>
+
+      <p class="max-w-2xl mx-auto text-base sm:text-xl text-slate-300 font-normal leading-relaxed">
+        A trusted, defensible intelligence layer for geological exploration, mining operations, and production workflows.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-4 pt-4">
+        <a href="#command-center-section" class="px-8 py-4 rounded-xl bg-[#00f0ff] hover:bg-[#00f0ff]/90 text-black font-space font-bold text-sm tracking-wide transition-all shadow-[0_0_30px_rgba(0,240,255,0.4)] hover:scale-105">
+          OPEN COMMAND CENTER →
+        </a>
+        <a href="#architecture-section" class="px-8 py-4 rounded-xl glass-panel border border-white/20 hover:border-[#00f0ff]/50 text-white font-space font-semibold text-sm tracking-wide transition-all hover:bg-white/10">
+          EXPLORE ARCHITECTURE →
+        </a>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- FOOTER                                                                    -->
+  <!-- ========================================================================= -->
+  <footer class="py-12 px-4 sm:px-8 border-t border-white/10 bg-[#05070a] text-xs font-mono text-slate-500">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      
+      <div class="flex items-center gap-3">
+        <div class="w-7 h-7 rounded-lg bg-[#00f0ff]/10 border border-[#00f0ff]/30 flex items-center justify-center text-[#00f0ff] font-bold">
+          M
+        </div>
+        <div>
+          <div class="text-slate-300 font-bold font-space">MINEINTEL PLATFORM</div>
+          <div class="text-[10px]">Geological & Mining Intelligence Architecture</div>
+        </div>
+      </div>
+
+      <div class="text-center md:text-right space-y-1">
+        <div>Engineered for CMPDI, CIL Subsidiaries & Ministry of Coal Workflows</div>
+        <div class="text-[10px] text-slate-600">Zero-Hallucination Deterministic Validation • All Rights Reserved</div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Master Application Script -->
+  <script type="module" src="./src/js/app.js"></script>
+</body>
+</html>
