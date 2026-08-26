@@ -1,0 +1,114 @@
+/* MINEINTEL — custom styling layer (Tailwind is loaded via CDN in index.html) */
+
+html,
+body {
+  background-color: #07090e;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07090e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 240, 255, 0.25);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.45);
+}
+
+/* Ambient full-screen vignette used behind the scroll canvas */
+.bg-radial-vignette {
+  background: radial-gradient(
+    circle at 50% 30%,
+    rgba(7, 9, 14, 0) 0%,
+    rgba(7, 9, 14, 0.6) 60%,
+    rgba(7, 9, 14, 0.95) 100%
+  );
+}
+
+/* Faint technical grid overlay */
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(rgba(0, 240, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Frosted glass card surface used throughout the page */
+.glass-panel {
+  background: rgba(12, 16, 23, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Glass panel with an accent glow, used for the Command Center shell */
+.glass-panel-glow {
+  background: rgba(12, 16, 23, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 0 60px rgba(0, 240, 255, 0.08), inset 0 0 0 1px rgba(0, 240, 255, 0.05);
+}
+
+/* Glow accent text treatments used in section headlines */
+.text-cyan-glow {
+  color: #00f0ff;
+  text-shadow: 0 0 24px rgba(0, 240, 255, 0.45);
+}
+
+.text-teal-glow {
+  color: #0dd3ba;
+  text-shadow: 0 0 24px rgba(13, 211, 186, 0.45);
+}
+
+.text-amber-glow {
+  color: #f59e0b;
+  text-shadow: 0 0 24px rgba(245, 158, 11, 0.45);
+}
+
+/* Command Center tab buttons */
+.cc-tab {
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #94a3b8;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cc-tab:hover {
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.cc-tab.is-active {
+  color: #00f0ff;
+  background: rgba(0, 240, 255, 0.1);
+  border-color: rgba(0, 240, 255, 0.3);
+}
+
+/* Simple fade-up used when dynamically-injected sections mount */
+.fade-up {
+  animation: fadeUp 0.5s ease both;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
